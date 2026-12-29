@@ -180,14 +180,10 @@
 
     <script>
       window.__sudokuStartDifficulty = null;
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistrations()
-          .then((registrations) => registrations.forEach((registration) => registration.unregister()))
-          .catch(() => {});
-      }
-      if ("caches" in window) {
-        caches.keys()
-          .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+      // Never clear other projects' registrations or caches on a shared Pages origin.
+      if (location.hostname === "sudoku.maidannikov.site" && "serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistration("/")
+          .then((registration) => registration?.unregister())
           .catch(() => {});
       }
     </script>

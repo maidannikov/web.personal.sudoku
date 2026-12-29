@@ -38,8 +38,8 @@
   iteration harder by keeping stale assets on mobile clients.
 - ES modules are clean for source organization, but a single browser bundle was
   more reliable for the hosted demo.
-- The project now has a dedicated application repository, while deployment state
-  stays in the GitOps repository.
+- The original deployment used a dedicated application repository, while deployment state
+  was kept in the GitOps repository. Deployment has since moved to GitHub Pages.
 
 ## Surprises and Discoveries
 
