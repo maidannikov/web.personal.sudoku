@@ -4,8 +4,7 @@
 
 - Static HTML, CSS, and vanilla JavaScript.
 - Node built-in test runner for unit tests.
-- nginx container for homelab hosting.
-- Helm chart consumed by ArgoCD from the GitOps repository.
+- GitHub Actions for builds and GitHub Pages for static hosting.
 
 The source is kept as small ES modules for readability and tests, then bundled
 into `web/src/bundle.js` for browser delivery. This avoids runtime module-loading
@@ -45,19 +44,13 @@ Difficulty is controlled by target given-cell count.
 
 ```mermaid
 flowchart LR
-  appRepo["Sudoku App Repo"] --> imageBuild["Container Build"]
-  imageBuild --> registry["Private Registry"]
-  gitOpsRepo["GitOps Repo"] --> argoCd["ArgoCD"]
-  argoCd --> helmChart["Helm Chart"]
-  helmChart --> nginxPod["nginx Pod"]
-  registry --> nginxPod
-  nginxPod --> service["ClusterIP Service"]
-  service --> cloudflareTunnel["Cloudflare Tunnel"]
+  main[main] --> test[Node tests]
+  test --> bundle[Browser bundle]
+  bundle --> pages[GitHub Pages]
+  pages --> browser[Browser]
 ```
 
-The app is built into an nginx image and deployed by updating the image tag in
-the GitOps repository. This keeps application code and cluster desired state on
-separate release lifecycles.
+Only the HTML, stylesheet, bundle and service worker retirement script are published.
 
 ## AI Tooling Used
 
@@ -67,7 +60,7 @@ separate release lifecycles.
 
 ## Design Decisions
 
-- Use static assets to keep the project small and deployable as a simple image.
+- Use static assets to keep the project small and easy to host.
 - Keep game logic independent from the DOM so it can be unit tested.
 - Use a two-screen UI so difficulty selection and gameplay do not compete for
   space on mobile or desktop.
@@ -76,7 +69,3 @@ separate release lifecycles.
   iteration harder during testing.
 - Serve a bundled browser script while preserving module source files for tests
   and review.
-- Use `Recreate`-style thinking for future stateful apps, but this app itself is
-  stateless and can roll freely.
-- Keep the homelab deployment in the GitOps repository while this repository owns
-  source, tests, and image builds.

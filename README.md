@@ -2,12 +2,12 @@
 
 Sudoku Studio is a polished browser Sudoku game, built end-to-end as a personal
 project: requirements, planning, architecture, implementation, tests,
-documentation, iteration, and homelab deployment. See [docs/](./docs) for the
+documentation, iteration, and GitHub Pages deployment. See [docs/](./docs) for the
 full spec, architecture, and retrospective.
 
 ## Play Online
 
-The current homelab demo is available here:
+Play in your browser:
 
 ```text
 https://sudoku.maidannikov.site
@@ -49,28 +49,11 @@ Then open:
 http://localhost:4173
 ```
 
-## Homelab Deployment
+## Deployment
 
-The game is packaged as an nginx container image and deployed via GitOps/ArgoCD
-to a home k3s cluster, exposed publicly through a Cloudflare Tunnel.
-
-Build and run the image locally:
-
-```sh
-docker build --file deploy/Dockerfile -t sudoku-app:local .
-docker run --rm -p 8080:80 sudoku-app:local
-```
-
-Then open:
-
-```text
-http://localhost:8080
-```
-
-On every push to `main`, a GitHub Actions workflow builds and pushes a
-versioned image, then updates the image tag in the
-[k3s.home.argocd](https://github.com/maidannikov/k3s.home.argocd) GitOps
-repository, which ArgoCD picks up and syncs to the cluster.
+GitHub Actions runs the tests and builds the browser bundle for pull requests.
+A push to `main` or a manual run on `main` publishes the game to GitHub Pages.
+Progress is stored locally in the browser and stays with the same HTTPS domain.
 
 ## Project Docs
 
